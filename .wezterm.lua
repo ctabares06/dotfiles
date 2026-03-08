@@ -25,7 +25,7 @@ config.color_scheme = 'Rosé Pine (Gogh)'
 bar.apply_to_config(config)
 
 config.font = wezterm.font 'FiraCode Nerd Font Med'
-config.font_size = 15
+config.font_size = 13
 
 config.window_background_gradient = {
   orientation = 'Vertical',
@@ -44,16 +44,47 @@ config.leader = {
 
 config.keys = {
   {
-    key = 'h',
+    key = 'v',
     mods = 'LEADER',
     action = wezterm.action.SplitHorizontal { domain = 'CurrentPaneDomain' }
   },
   {
-    key = 'v',
+    key = 'h',
     mods = 'LEADER',
     action = wezterm.action.SplitVertical { domain = 'CurrentPaneDomain' }
+  },
+  {
+    key = 'J',
+    mods = "CTRL",
+    action = wezterm.action.ActivatePaneDirection "Down"
+  },
+  {
+    key = 'K',
+    mods = "CTRL",
+    action = wezterm.action.ActivatePaneDirection "Up"
+  },
+  {
+    key = 'L',
+    mods = "CTRL",
+    action = wezterm.action.ActivatePaneDirection "Right"
+  },
+  {
+    key = 'H',
+    mods = "CTRL",
+    action = wezterm.action.ActivatePaneDirection "Left"
+  },
+  {
+    key = 'D',
+    mods = "LEADER",
+    action = wezterm.action.ShowDebugOverlay
+  },
+  {
+    key = 'J',
+    mods = "LEADER",
+    action = wezterm.action.ClearScrollback 'ScrollbackOnly'
   }
 }
+
 
 config.inactive_pane_hsb = {
   brightness = 0.7,
